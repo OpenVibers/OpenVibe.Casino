@@ -261,3 +261,7 @@
     .table-wrap > table:has(thead th:nth-child(3)):has(td[data-label]) td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted, #7386a3); }
     .table-wrap > table:has(thead th:nth-child(3)):has(td[data-label]) td:empty { display: none; }
 }
+
+/* Task 188: the secondary Pick a table action is a full touch target on phones. */
+#page-home .sc-card a[href="/play"], #page-home .cs-acts a.cs-btn { min-height: 44px; display: inline-flex; align-items: center; }
+@media (pointer: coarse) { #page-home .sc-card a { min-height: 44px; display: inline-flex; align-items: center; } }
