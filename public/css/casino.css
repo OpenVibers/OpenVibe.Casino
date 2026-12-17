@@ -106,7 +106,7 @@
   transition: transform var(--ov-dur-2, .2s) var(--ov-ease-out, ease-out), border-color var(--ov-dur-2, .2s) var(--ov-ease-out, ease-out); }
 .cs-game a:hover { transform: translateY(-2px); border-color: var(--tone); }
 .cs-game-name { font-size: 1.2rem; font-weight: 800; }
-.cs-game-line { color: var(--ovk-muted); font-size: 14px; line-height: 1.45; }
+.cs-game-line { color: var(--ovk-text, var(--text-primary, #e6edf7)); font-size: 14px; line-height: 1.45; }
 .cs-game-edge { margin-top: auto; padding-top: 4px; font-size: 13px; color: var(--ovk-muted); }
 .cs-game-edge b { color: var(--ovk-text); }
 
