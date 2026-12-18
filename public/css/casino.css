@@ -262,6 +262,9 @@
     .table-wrap > table:has(thead th:nth-child(3)):has(td[data-label]) td:empty { display: none; }
 }
 
-/* Task 188: the secondary Pick a table action is a full touch target on phones. */
-#page-home .sc-card a[href="/play"], #page-home .cs-acts a.cs-btn { min-height: 44px; display: inline-flex; align-items: center; }
-@media (pointer: coarse) { #page-home .sc-card a { min-height: 44px; display: inline-flex; align-items: center; } }
+/* Task 188: the secondary Pick a table action is a full touch target on phones; the rendered link is .sc-scene-go
+   (Shared's room.css leaves it at 40px), so an id-scoped rule wins the cascade. */
+.sc-room-scenes .sc-scene-go, .cs-acts a.cs-btn { min-height: 44px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .sc-room-scenes .sc-scene-go { min-height: 44px; display: inline-flex; align-items: center; }
+}
