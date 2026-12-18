@@ -102,8 +102,8 @@ function home({ sims = 0 } = {}) {
     const room = sc.room({
         room: 'casino',
         hero: {
-            title: 'Learn it, play it, never pay it',
-            lede: 'Every casino game with its insides showing: the rules, the exact odds, and what each bet really costs. Play with chips worth nothing, and watch a million hands play out in seconds.',
+            title: 'Play casino games with chips worth nothing,',
+            lede: 'see the odds for each bet, or simulate a million hands. Every casino game with its insides showing: the rules, the exact odds, and what each bet really costs. Play with chips worth nothing, and watch a million hands play out in seconds.',
             start: { href: '/play', label: 'Pick a table' },
             chips: [{ label: 'Learn the odds', href: '/learn' }, { label: 'Simulate', href: '/simulate' }, { label: 'Play safe', href: '/safe' }],
             motif: motif(),
