@@ -72,10 +72,10 @@ function renderPage(o) {
     return shell.page({
         name: SITE_NAME,
         lang: 'en',
-        title: o.title || `${SITE_NAME}: ${TAGLINE}`,
+        title: o.title || `${SITE_NAME}: Free Casino Games, Rules, Odds & Simulator`,
         titleSuffix: o.title ? ` · ${SITE_NAME}` : '',
         siteName: SITE_NAME,
-        description: o.description || `${SITE_NAME} — ${TAGLINE}`,
+        description: o.description || 'Free casino games with play chips worth nothing: rules, odds and exact house edges for every game, plus a million-hand simulator. Never real money.',
         canonical,
         robots: o.index ? 'index, follow' : 'noindex, nofollow',
         jsonLd: (o.jsonLd || []).filter(Boolean),

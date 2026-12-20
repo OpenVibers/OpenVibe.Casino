@@ -35,7 +35,7 @@ function homeJsonLd(config) {
 function publicPages() {
     const list = games.catalogue();
     return [
-        { path: '/', changefreq: 'weekly', priority: 1.0, title: 'OpenVibe.Casino', text: 'Learn it, play it, never pay it: every game and what each bet costs.' },
+        { path: '/', changefreq: 'weekly', priority: 1.0, title: 'OpenVibe.Casino: Free Casino Games, Rules, Odds & Simulator', text: 'Learn it, play it, never pay it: every game and what each bet costs.' },
         { path: '/play', changefreq: 'monthly', priority: 0.8, title: 'Play', text: 'Every table, with play chips worth nothing.' },
         ...list.map((g) => ({ path: `/play/${g.id}`, changefreq: 'monthly', priority: 0.8, title: `Play ${g.name}`, text: g.line })),
         { path: '/learn', changefreq: 'monthly', priority: 0.8, title: 'Learn', text: 'The rules, the odds and the house edge of every game.' },
