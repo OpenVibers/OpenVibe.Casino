@@ -4,7 +4,7 @@
 module.exports = {
     id: "casino",
     name: "OpenVibe.Casino",
-    purpose: "Learn casino games, play them with chips worth nothing, and see exactly what each bet costs: open engines, exact house edges, simulations in the browser. Never real money.",
+    purpose: "Learn casino games, play them with chips worth nothing, and see what each bet costs: open engines, house edges exact, published or simulated and labelled, simulations in the browser. Never real money.",
     home: "https://openvibe.casino",
     site: "openvibe.casino",
     api: "/api/v1",

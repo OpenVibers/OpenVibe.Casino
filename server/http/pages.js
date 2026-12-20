@@ -34,7 +34,7 @@ function createPageRoutes(ctx) {
 
     r.get('/', async (req, res) => page(req, res, {
         index: true, cache: PUBLIC_CACHE,
-        description: 'Learn casino games, play with chips worth nothing, see exactly what each bet costs: exact house edges, a million hands simulated in your browser.',
+        description: 'Learn casino games with chips worth nothing; see what each bet costs: house edges exact, published or simulated and labelled. A million hands in your browser.',
         jsonLd: homeJsonLd(config),
         body: raw(views.home({ sims: await sims.count().catch(() => 0) })),
     }));
@@ -81,7 +81,7 @@ function createPageRoutes(ctx) {
         const game = ids.includes(String(req.query.game || '')) ? String(req.query.game) : 'blackjack';
         return page(req, res, {
             index: true, cache: PUBLIC_CACHE, title: 'Simulate: watch the house edge arrive',
-            description: 'Run up to a million rounds of any game in your browser and see what the house keeps, next to the exact figure (the published one, for blackjack).',
+            description: 'Run up to a million rounds of any game in your browser and see what the house keeps, next to its reference figure, labelled exact, published or simulated.',
             jsonLd: [webPage('Simulate', '/simulate', 'A million rounds in your browser.')],
             scripts: ['js/simulate.js'],
             body: raw(views.simulate({ game, choice: String(req.query.choice || '').slice(0, 40), maxShare: config.simulate.maxRounds, plans, meta: sims.meta() })),

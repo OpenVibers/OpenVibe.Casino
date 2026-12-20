@@ -12,7 +12,7 @@ const { asyncRouter } = require('./router');
 const games = require('../../engine/games');
 
 const SITE_NAME = 'OpenVibe.Casino';
-const DESCRIPTION = 'OpenVibe.Casino: learn casino games, play them with chips worth nothing, and see exactly what each bet costs. Open engines, exact house edges, simulations in your browser. Never real money.';
+const DESCRIPTION = 'Learn casino games with chips worth nothing; see what each bet costs: house edges exact, published or simulated and labelled. A million hands in your browser.';
 const DISALLOW = ['/auth/', '/api/', '/internal', '/metrics', '/s/'];
 
 function dayOf(ts) {
@@ -67,7 +67,7 @@ function createDiscoveryRoutes(ctx) {
             summary: DESCRIPTION,
             markdown: true,
             base: site,
-            details: 'GET /api/v1/games lists every game, its rules and each bet\'s house edge (exact where the maths allows, simulated for blackjack strategies) with the published source. POST /api/v1/simulate runs a bounded simulation. Play chips are free, reset daily and are worth nothing; nothing is bought or cashed out.',
+            details: 'GET /api/v1/games lists every game, its rules and each bet\'s house edge (exact where the maths allows, blackjack basic strategy published, the other two strategies simulated) with the published source. POST /api/v1/simulate runs a bounded simulation. Play chips are free, reset daily and are worth nothing; nothing is bought or cashed out.',
             sections: [
                 { title: 'Start here', links: pages.map((p) => ({ title: p.title, url: abs(p.path), note: p.text })) },
                 { title: 'Machine-readable', links: [

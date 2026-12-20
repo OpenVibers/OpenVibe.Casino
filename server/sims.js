@@ -24,7 +24,7 @@ const PLANS = {
     slots: { choices: ['spin'], run: (e, c, n, seed) => e.slots.houseEdge({ spins: n, seed }) },
 };
 
-// Each choice's name and the catalogue bet whose exact edge it should settle on (the simulator's reference line).
+// Each choice's name and the catalogue bet whose edge it should settle against (the simulator's reference line), with how that figure was obtained.
 const CHOICE_META = {
     'blackjack:basic': ['Basic strategy', 'basic'], 'blackjack:dealer': ['Play like the dealer', 'dealer'], 'blackjack:never-bust': ['Never bust', 'never-bust'],
     'roulette:european-red': ['Red, European wheel', 'european'], 'roulette:american-red': ['Red, American wheel', 'american'],
@@ -35,14 +35,14 @@ const CHOICE_META = {
 };
 /** { labels, refs } keyed "game:choice" for the simulator page. */
 function simMeta() {
-    const labels = {}; const refs = {};
+    const labels = {}; const refs = {}; const hows = {};
     for (const [key, [label, betId]] of Object.entries(CHOICE_META)) {
         labels[key] = label;
         const g = games.get(key.split(':')[0]);
         const b = g && g.bets.find((x) => x.id === betId);
-        if (b) refs[key] = b.edge;
+        if (b) { refs[key] = b.edge; hows[key] = b.how; }
     }
-    return { labels, refs };
+    return { labels, refs, hows };
 }
 
 function createSims({ config, s }) {

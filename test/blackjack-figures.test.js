@@ -12,8 +12,11 @@ const views = require('../server/views');
 
 const home = views.home({});
 assert.ok(/blackjack, basic strategy \(published figure\)/.test(home), 'proof strip marks the blackjack figure as published, not exact');
-assert.ok(home.includes('exact where the maths allows, simulated for blackjack strategies'), 'hero lede qualifies the exact-odds claim');
-assert.ok(home.includes('(the published one, for blackjack basic strategy)'), 'simulate scene text qualifies the exact figure');
+assert.ok(home.includes('exact where the maths allows; blackjack basic strategy is the published figure, the dealer and never-bust strategies simulated estimates'), 'hero lede separates published, simulated and exact');
+assert.ok(home.includes('labelled exact, published or simulated'), 'simulate scene text separates the reference kinds');
+assert.ok(!home.includes("Blackjack's figure assumes perfect basic strategy; every other figure is exact"), 'ladder fine print no longer calls the simulated strategies exact');
+assert.ok(home.includes('the dealer and never-bust strategies are simulated estimates. Every other figure is exact'), 'ladder fine print separates simulated strategies from exact figures');
+assert.ok(home.includes('playing like the dealer and never busting are simulated estimates'), 'FAQ separates simulated blackjack strategies from the published figure');
 assert.ok(home.includes('simulated'), 'home copy names simulated figures');
 
 const ladder = views.edgeLadder();
@@ -23,7 +26,24 @@ assert.ok(/Basic strategy/.test(ladder) && ladder.includes('(published figure)')
 const learn = views.learnIndex();
 assert.ok(learn.includes('(published figure)'), 'learn index qualifies the blackjack from-edge figure');
 
-const sim = views.simulate();
-assert.ok(sim.includes('the published one, for blackjack basic strategy'), 'simulate intro qualifies the exact figure');
+const sim = views.simulate({ meta: require('../server/sims').simMeta() });
+assert.ok(sim.includes('labelled on the chart and in the result'), 'simulate intro says the reference kind is labelled');
+assert.ok(!sim.includes('next to the exact figure'), 'simulate intro no longer promises an exact figure for every choice');
+assert.ok(sim.includes('&quot;blackjack:basic&quot;:&quot;published'), 'simulate page carries the published provenance for basic strategy');
+assert.ok(sim.includes('&quot;blackjack:dealer&quot;:&quot;simulation'), 'simulate page carries the simulated provenance for playing like the dealer');
+assert.ok(sim.includes('&quot;blackjack:never-bust&quot;:&quot;simulation'), 'simulate page carries the simulated provenance for never busting');
+assert.ok(sim.includes('&quot;roulette:european-red&quot;:&quot;exact&quot;'), 'simulate page carries the exact provenance for a non-blackjack control');
+
+const { simMeta } = require('../server/sims');
+const meta = simMeta();
+assert.ok(String(meta.hows['blackjack:basic']).startsWith('published'), 'basic strategy provenance is the published figure');
+assert.ok(String(meta.hows['blackjack:dealer']).startsWith('simulation'), 'playing like the dealer provenance is simulated');
+assert.ok(String(meta.hows['blackjack:never-bust']).startsWith('simulation'), 'never busting provenance is simulated');
+assert.strictEqual(meta.hows['roulette:european-red'], 'exact', 'exact non-blackjack control stays exact');
+assert.strictEqual(meta.hows['baccarat:banker'], 'exact', 'exact baccarat control stays exact');
+
+const client = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'js', 'simulate.js'), 'utf8');
+assert.ok(client.includes("'published edge'") && client.includes("'simulated edge'"), 'simulator labels the reference line by provenance');
+assert.ok(!client.includes("'the exact edge, '"), 'simulator chart no longer labels every reference exact');
 
 console.log('blackjack-figures: ok');
