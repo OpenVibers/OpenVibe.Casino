@@ -81,7 +81,7 @@ function createPageRoutes(ctx) {
         const game = ids.includes(String(req.query.game || '')) ? String(req.query.game) : 'blackjack';
         return page(req, res, {
             index: true, cache: PUBLIC_CACHE, title: 'Simulate: watch the house edge arrive',
-            description: 'Run up to a million rounds of any game in your browser and see what the house keeps, next to the exact figure.',
+            description: 'Run up to a million rounds of any game in your browser and see what the house keeps, next to the exact figure (the published one, for blackjack).',
             jsonLd: [webPage('Simulate', '/simulate', 'A million rounds in your browser.')],
             scripts: ['js/simulate.js'],
             body: raw(views.simulate({ game, choice: String(req.query.choice || '').slice(0, 40), maxShare: config.simulate.maxRounds, plans, meta: sims.meta() })),

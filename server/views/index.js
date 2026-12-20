@@ -26,6 +26,8 @@ const HELP = [
 ];
 const GAME_TONE = { blackjack: '#2f9e5b', roulette: '#c2410c', baccarat: '#7c3aed', craps: '#0e7490', slots: '#b45309' };
 const pct = (x, d = 2) => `${Number(x).toFixed(d)}%`;
+/** How a figure was obtained, for copy next to the number: exact figures stay unmarked. */
+const howNote = (bet) => (bet.how === 'exact' ? '' : String(bet.how).startsWith('published') ? ' (published figure)' : ' (simulated)');
 
 /** A calm line under every table and on the home: what this is, and where help is. */
 function safeLine() {
@@ -50,7 +52,7 @@ function edgeLadder() {
     const max = Math.max(...rows.map((r) => r.bet.edge));
     return `<section class="cs-section" id="cs-ladder" aria-labelledby="cs-ladder-h">
 <div class="cs-head"><h2 id="cs-ladder-h">What each bet costs</h2><p>What the house keeps from every 100 chips bet, over the long run. Worked out by the engines this site plays with; the published figures agree.</p></div>
-<ol class="cs-ladder">${rows.map(({ game, bet }) => `<li style="--tone:${GAME_TONE[game.id]};--w:${Math.max(0.6, (bet.edge / max) * 100).toFixed(1)}%"><a href="/learn/${game.id}"><span class="cs-l-game">${esc(game.name)}</span><span class="cs-l-bet"><span class="cs-l-g2">${esc(game.name)} · </span>${esc(bet.name)}</span><span class="cs-l-bar"><i></i></span><b class="cs-l-edge">${pct(bet.edge)}</b></a></li>`).join('')}</ol>
+<ol class="cs-ladder">${rows.map(({ game, bet }) => `<li style="--tone:${GAME_TONE[game.id]};--w:${Math.max(0.6, (bet.edge / max) * 100).toFixed(1)}%"><a href="/learn/${game.id}"><span class="cs-l-game">${esc(game.name)}</span><span class="cs-l-bet"><span class="cs-l-g2">${esc(game.name)} · </span>${esc(bet.name)}</span><span class="cs-l-bar"><i></i></span><b class="cs-l-edge">${pct(bet.edge)}${howNote(bet)}</b></a></li>`).join('')}</ol>
 <p class="cs-fine">Blackjack's figure assumes perfect basic strategy; every other figure is exact. ${games.catalogue().map((g) => `<a href="${esc(g.source.url)}" rel="noopener">${esc(g.source.name)}</a>`).join(' · ')}.</p>
 </section>`;
 }
@@ -103,21 +105,21 @@ function home({ sims = 0 } = {}) {
         room: 'casino',
         hero: {
             title: 'Play casino games with chips worth nothing,',
-            lede: 'see the odds for each bet, or simulate a million hands. Every casino game with its insides showing: the rules, the exact odds, and what each bet really costs. Play with chips worth nothing, and watch a million hands play out in seconds.',
+            lede: 'see the odds for each bet, or simulate a million hands. Every casino game with its insides showing: the rules, the odds and what each bet really costs — exact where the maths allows, simulated for blackjack strategies. Play with chips worth nothing, and watch a million hands play out in seconds.',
             start: { href: '/play', label: 'Pick a table' },
             chips: [{ label: 'Learn the odds', href: '/learn' }, { label: 'Simulate', href: '/simulate' }, { label: 'Play safe', href: '/safe' }],
             motif: motif(),
         },
         // Real numbers only (the room kit leaves a zero out): what the cheapest bets cost, from the engines.
         proof: [
-            { value: pct(bj.bets[0].edge), label: 'blackjack, basic strategy' },
+            { value: pct(bj.bets[0].edge), label: `blackjack, basic strategy${howNote(bj.bets[0])}` },
             { value: pct(bac.bets[0].edge), label: 'baccarat, banker' },
             { value: pct(rou.bets[0].edge), label: 'European roulette' },
             ...(sims ? [{ value: sims, label: sims === 1 ? 'shared run' : 'shared runs' }] : []),
         ],
         scenes: [
             { title: 'Play with nothing at stake', text: 'A thousand play chips every day, free, gone at midnight. They cannot be bought, won as anything, or cashed out, so the only thing on the table is learning how the game works.', html: chipStack(), action: { href: '/play', label: 'Pick a table' } },
-            { title: 'Watch the house edge happen', text: 'Run a million hands in your browser and see what the house keeps, measured, next to the exact figure. Short runs swing wildly; long ones never miss.', html: bankrollChart(), action: { href: '/simulate', label: 'Run a simulation' } },
+            { title: 'Watch the house edge happen', text: 'Run a million hands in your browser and see what the house keeps, measured, next to the exact figure (the published one, for blackjack basic strategy). Short runs swing wildly; long ones never miss.', html: bankrollChart(), action: { href: '/simulate', label: 'Run a simulation' } },
             { title: 'Learn the move, not a superstition', text: 'Basic strategy is a table worked out from the cards, not a feeling. The table plays it as a hint when you want one, and Learn shows why each cell is what it is.', html: hardChart({ compact: true }), action: { href: '/learn/blackjack', label: 'Learn blackjack' } },
         ],
         faq: { items: [
@@ -134,7 +136,7 @@ function home({ sims = 0 } = {}) {
 
 function gameCard(g, href) {
     const best = games.lowest(g);
-    return `<li class="cs-game" style="--tone:${GAME_TONE[g.id]}"><a href="${href}"><span class="cs-game-name">${esc(g.name)}</span><span class="cs-game-line">${esc(g.line)}</span><span class="cs-game-edge">From <b>${pct(best.edge)}</b> house edge</span></a></li>`;
+    return `<li class="cs-game" style="--tone:${GAME_TONE[g.id]}"><a href="${href}"><span class="cs-game-name">${esc(g.name)}</span><span class="cs-game-line">${esc(g.line)}</span><span class="cs-game-edge">From <b>${pct(best.edge)}</b> house edge${howNote(best)}</span></a></li>`;
 }
 
 function playIndex() {
@@ -154,7 +156,7 @@ function table({ game }) {
 <noscript><p class="cs-noscript">The table deals with JavaScript. Everything about ${esc(g.name)}, its odds and each bet's cost is on <a href="/learn/${esc(g.id)}">Learn</a>, without it.</p></noscript>
 </div>
 <aside class="cs-table-side">
-<p class="cs-edge-now">Cheapest bet here: <b>${esc(best.name)}</b>, ${pct(best.edge)} house edge. <a href="/learn/${esc(g.id)}">Why</a> · <a href="/simulate?game=${esc(g.id)}">Simulate it</a></p>
+<p class="cs-edge-now">Cheapest bet here: <b>${esc(best.name)}</b>, ${pct(best.edge)} house edge${howNote(best)}. <a href="/learn/${esc(g.id)}">Why</a> · <a href="/simulate?game=${esc(g.id)}">Simulate it</a></p>
 <p class="cs-session" data-cs-session hidden></p>
 </aside>
 ${safeLine()}
@@ -212,7 +214,7 @@ ${safeLine()}</div>`;
 function simulate({ game = 'blackjack', choice = '', maxShare = 200000, plans = {}, meta = { labels: {}, refs: {} } } = {}) {
     const options = games.catalogue().map((g) => `<option value="${esc(g.id)}"${g.id === game ? ' selected' : ''}>${esc(g.name)}</option>`).join('');
     return `<div class="cs-wrap cs-page" id="cs-sim" data-max-share="${Number(maxShare)}" data-plans="${esc(JSON.stringify(plans))}" data-refs="${esc(JSON.stringify(meta.refs))}" data-labels="${esc(JSON.stringify(meta.labels))}">
-<header class="cs-page-h"><p class="cs-kicker">Simulate</p><h1>Watch the house edge arrive</h1><p>Your browser plays the game with the same engine as the tables, as many rounds as you ask for, and shows what the house kept next to the exact figure.</p></header>
+<header class="cs-page-h"><p class="cs-kicker">Simulate</p><h1>Watch the house edge arrive</h1><p>Your browser plays the game with the same engine as the tables, as many rounds as you ask for, and shows what the house kept next to the exact figure — the published one, for blackjack basic strategy.</p></header>
 <form class="cs-sim-form" data-cs-sim action="/api/v1/simulate" method="post">
 <label>Game<select name="game" data-cs-sim-game>${options}</select></label>
 <label>Bet or strategy<select name="choice" data-cs-sim-choice data-initial="${esc(choice)}"></select></label>
