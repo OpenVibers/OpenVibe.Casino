@@ -34,7 +34,7 @@ function createPageRoutes(ctx) {
 
     r.get('/', async (req, res) => page(req, res, {
         index: true, cache: PUBLIC_CACHE,
-        description: 'Learn casino games, play them with chips worth nothing, and see exactly what each bet costs: exact house edges from open engines, and a million hands simulated in your browser.',
+        description: 'Learn casino games, play with chips worth nothing, see exactly what each bet costs: exact house edges, a million hands simulated in your browser.',
         jsonLd: homeJsonLd(config),
         body: raw(views.home({ sims: await sims.count().catch(() => 0) })),
     }));
