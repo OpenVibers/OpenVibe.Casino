@@ -225,7 +225,7 @@ function simulate({ game = 'blackjack', choice = '', maxShare = 200000, plans = 
 <div class="cs-sim-out" data-cs-sim-out>
 <div class="cs-progress" data-cs-progress hidden><i></i></div>
 <canvas class="cs-sim-chart" data-cs-chart width="720" height="260" aria-label="The house's share of the money bet, as the rounds go by"></canvas>
-<p class="cs-sim-result" data-cs-result aria-live="polite">Pick a game and run it. A short run swings; a long one settles on the edge.</p>
+<p class="cs-sim-result" data-cs-result aria-live="polite">Pick a game and run it. Short runs can swing widely. Long runs can still differ from the reference.</p>
 <button class="cs-btn is-quiet" type="button" data-cs-share hidden>Share this run</button>
 </div>
 <noscript><p class="cs-noscript">The simulator runs in your browser with JavaScript. Without it, the API runs a shorter one: POST /api/v1/simulate.</p></noscript>

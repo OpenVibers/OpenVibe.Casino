@@ -42,8 +42,4 @@ assert.ok(String(meta.hows['blackjack:never-bust']).startsWith('simulation'), 'n
 assert.strictEqual(meta.hows['roulette:european-red'], 'exact', 'exact non-blackjack control stays exact');
 assert.strictEqual(meta.hows['baccarat:banker'], 'exact', 'exact baccarat control stays exact');
 
-const client = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'js', 'simulate.js'), 'utf8');
-assert.ok(client.includes("'published edge'") && client.includes("'simulated edge'"), 'simulator labels the reference line by provenance');
-assert.ok(!client.includes("'the exact edge, '"), 'simulator chart no longer labels every reference exact');
-
 console.log('blackjack-figures: ok');

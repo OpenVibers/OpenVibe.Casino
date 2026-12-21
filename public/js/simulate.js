@@ -75,7 +75,7 @@
                 progress.hidden = true;
                 last = { game: game, choice: choice, rounds: rounds, seed: seed, result: d.result };
                 var kept = d.result.edge_percent;
-                result.textContent = 'Over ' + rounds.toLocaleString('en-US') + ' rounds the house kept ' + kept.toFixed(2) + '% of what was bet' + (kept < 0 ? ' (the player came out ahead this time; run longer and it turns)' : '') + '. The ' + kind + (kind === 'simulated edge' ? ' (' + how + ')' : '') + ' is ' + ref.toFixed(2) + '%; this run\'s margin of error is about ±' + (2 * d.result.stderr_percent).toFixed(2) + '%.';
+                result.textContent = 'Over ' + rounds.toLocaleString('en-US') + ' rounds the house kept ' + kept.toFixed(2) + '% of what was bet' + (kept < 0 ? ' (the player came out ahead this time)' : '') + '. The ' + kind + (kind === 'simulated edge' ? ' (' + how + ')' : '') + ' is ' + ref.toFixed(2) + '%; this run\'s margin of error is about ±' + (2 * d.result.stderr_percent).toFixed(2) + '%.' + (kept < 0 ? ' A longer run can still differ from the reference.' : '');
                 shareBtn.hidden = rounds > maxShare;
                 worker.terminate(); worker = null;
             }

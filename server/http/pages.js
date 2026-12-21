@@ -72,9 +72,16 @@ function createPageRoutes(ctx) {
         const best = games.lowest(g);
         const description = `${g.name}: rules, odds and house edge. ${edgeFigure(best)}.`;
         const articleDescription = `${g.name} explained: ${g.rules} House edge by bet: ${edgeFigures(g)}.`;
+        const article = seo.jsonLd.article
+            ? seo.jsonLd.article({ headline: `${g.name}: rules, odds and the house edge`, url: `${base()}/learn/${g.id}`, description: articleDescription })
+            : webPage(g.name, `/learn/${g.id}`, articleDescription);
+        if (g.id === 'blackjack') {
+            const { source, url } = games.engines.blackjack.PUBLISHED;
+            article.citation = { '@type': 'CreativeWork', name: source, url };
+        }
         return page(req, res, {
             index: true, cache: PUBLIC_CACHE, title: `${g.name}: rules, odds and the house edge`, description,
-            jsonLd: [seo.jsonLd.article ? seo.jsonLd.article({ headline: `${g.name}: rules, odds and the house edge`, url: `${base()}/learn/${g.id}`, description: articleDescription }) : webPage(g.name, `/learn/${g.id}`, articleDescription)],
+            jsonLd: [article],
             body: raw(views.learn({ game: g.id })),
         });
     });
