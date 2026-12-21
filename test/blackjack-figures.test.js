@@ -15,7 +15,7 @@ assert.ok(/blackjack, basic strategy \(published figure\)/.test(home), 'proof st
 assert.ok(home.includes('exact where the maths allows; blackjack basic strategy is the published figure, the dealer and never-bust strategies simulated estimates'), 'hero lede separates published, simulated and exact');
 assert.ok(home.includes('labelled exact, published or simulated'), 'simulate scene text separates the reference kinds');
 assert.ok(!home.includes("Blackjack's figure assumes perfect basic strategy; every other figure is exact"), 'ladder fine print no longer calls the simulated strategies exact');
-assert.ok(home.includes('the dealer and never-bust strategies are simulated estimates. Every other figure is exact'), 'ladder fine print separates simulated strategies from exact figures');
+assert.ok(home.includes('the dealer and never-bust strategies are simulated estimates. The roulette, baccarat, craps and slots entries use exact calculations for the rules shown'), 'ladder fine print separates simulated strategies from the exact figures shown');
 assert.ok(home.includes('playing like the dealer and never busting are simulated estimates'), 'FAQ separates simulated blackjack strategies from the published figure');
 assert.ok(home.includes('simulated'), 'home copy names simulated figures');
 

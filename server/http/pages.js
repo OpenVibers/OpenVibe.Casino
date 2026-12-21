@@ -14,6 +14,7 @@
 const seo = require('openvibe-shared/seo');
 const { asyncRouter } = require('./router');
 const { createDiscoveryRoutes, homeJsonLd } = require('./discovery');
+const { edgeFigure, edgeFigures } = require('../edge-copy');
 const { raw } = require('../render/html');
 const { send } = require('../render/layout');
 const games = require('../../engine/games');
@@ -69,10 +70,11 @@ function createPageRoutes(ctx) {
         if (!ids.includes(req.params.game)) return next();
         const g = games.get(req.params.game);
         const best = games.lowest(g);
-        const description = `${g.name} explained: ${g.rules} The cheapest bet, ${best.name}, has a ${best.edge}% house edge.`;
+        const description = `${g.name}: rules, odds and house edge. ${edgeFigure(best)}.`;
+        const articleDescription = `${g.name} explained: ${g.rules} House edge by bet: ${edgeFigures(g)}.`;
         return page(req, res, {
             index: true, cache: PUBLIC_CACHE, title: `${g.name}: rules, odds and the house edge`, description,
-            jsonLd: [seo.jsonLd.article ? seo.jsonLd.article({ headline: `${g.name}: rules, odds and the house edge`, url: `${base()}/learn/${g.id}`, description }) : webPage(g.name, `/learn/${g.id}`, description)],
+            jsonLd: [seo.jsonLd.article ? seo.jsonLd.article({ headline: `${g.name}: rules, odds and the house edge`, url: `${base()}/learn/${g.id}`, description: articleDescription }) : webPage(g.name, `/learn/${g.id}`, articleDescription)],
             body: raw(views.learn({ game: g.id })),
         });
     });
