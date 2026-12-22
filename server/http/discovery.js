@@ -63,11 +63,11 @@ function createDiscoveryRoutes(ctx) {
 
     const commandLine = () => `## Command line
 
-Public Casino JSON and Markdown with curl and jq:
+Public Casino JSON and Markdown with curl and jq. House edges are percentages (0.4 means 0.4 %):
 
 \`\`\`sh
 curl -fsS "${abs('/api/v1/games')}" | jq '.games | length'
-curl -fsS "${abs('/api/v1/games/blackjack')}" | jq '.game.bets[0].edge'
+curl -fsS "${abs('/api/v1/games/blackjack')}" | jq '.game.bets[] | select(.id == "basic") | { id, edge_percent: .edge }'
 curl -fsS "${abs('/developers.md')}" | head -20
 \`\`\`
 `;
