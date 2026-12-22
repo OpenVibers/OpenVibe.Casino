@@ -61,9 +61,19 @@ function createDiscoveryRoutes(ctx) {
             + seo.robotsTxt({ sitemaps: [abs('/sitemap.xml')], disallow: DISALLOW }));
     });
 
+    const commandLine = () => `## Command line
+
+Public Casino JSON and Markdown with curl and jq:
+
+\`\`\`sh
+curl -fsS "${abs('/api/v1/games')}" | jq '.games | length'
+curl -fsS "${abs('/api/v1/games/blackjack')}" | jq '.game.bets[0].edge'
+curl -fsS "${abs('/developers.md')}" | head -20
+\`\`\`
+`;
     r.get('/llms.txt', (_req, res) => {
         // AGT-5: own pages link their Markdown twins (openvibe-shared 4.108.0); ## Optional is what an agent may skip.
-        res.type('text/plain').set('Cache-Control', TEXT).send(seo.llmsTxt({
+        const llms = seo.llmsTxt({
             name: SITE_NAME,
             summary: DESCRIPTION,
             markdown: true,
@@ -80,7 +90,9 @@ function createDiscoveryRoutes(ctx) {
                 { title: 'Sitemap', url: abs('/sitemap.xml') },
                 { title: 'Full text for language models', url: abs('/llms-full.txt') },
             ],
-        }));
+        });
+        const body = llms.includes('\n## Optional\n') ? llms.replace('\n## Optional\n', `\n${commandLine()}\n## Optional\n`) : `${llms}\n${commandLine()}`;
+        res.type('text/plain').set('Cache-Control', TEXT).send(body);
     });
 
     r.get('/llms-full.txt', (_req, res) => {
