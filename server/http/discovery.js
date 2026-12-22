@@ -10,9 +10,10 @@ const seo = require('openvibe-shared/seo');
 const cache = require('openvibe-shared/cache-policy');
 const { asyncRouter } = require('./router');
 const games = require('../../engine/games');
+const { edgeFigures } = require('../edge-copy');
 
 const SITE_NAME = 'OpenVibe.Casino';
-const DESCRIPTION = 'OpenVibe.Casino: learn casino games, play them with chips worth nothing, and see exactly what each bet costs. Open engines, exact house edges, simulations in your browser. Never real money.';
+const DESCRIPTION = 'Learn casino games with chips worth nothing; see what each bet costs: house edges exact, published or simulated and labelled. A million hands in your browser.';
 const DISALLOW = ['/auth/', '/api/', '/internal', '/metrics', '/s/'];
 
 function dayOf(ts) {
@@ -67,7 +68,7 @@ function createDiscoveryRoutes(ctx) {
             summary: DESCRIPTION,
             markdown: true,
             base: site,
-            details: 'GET /api/v1/games lists every game, its rules and each bet\'s house edge (exact where the maths allows, simulated for blackjack strategies) with the published source. POST /api/v1/simulate runs a bounded simulation. Play chips are free, reset daily and are worth nothing; nothing is bought or cashed out.',
+            details: 'GET /api/v1/games lists every game, its rules and each bet\'s house edge (exact where the maths allows, blackjack basic strategy published, the other two strategies simulated) with the published source. POST /api/v1/simulate runs a bounded simulation. Play chips are free, reset daily and are worth nothing; nothing is bought or cashed out.',
             sections: [
                 { title: 'Start here', links: pages.map((p) => ({ title: p.title, url: abs(p.path), note: p.text })) },
                 { title: 'Machine-readable', links: [
@@ -83,7 +84,7 @@ function createDiscoveryRoutes(ctx) {
     });
 
     r.get('/llms-full.txt', (_req, res) => {
-        const list = games.catalogue().map((g) => ({ url: `/learn/${g.id}`, title: g.name, text: `${g.rules} House edge by bet: ${g.bets.map((b) => `${b.name} ${b.edge}%`).join('; ')}. Source: ${g.source.name}.` }));
+        const list = games.catalogue().map((g) => ({ url: `/learn/${g.id}`, title: g.name, text: `${g.rules} House edge by bet: ${edgeFigures(g)}. Published reference: ${g.source.name}.` }));
         res.type('text/plain').set('Cache-Control', TEXT).send(seo.llmsFull({
             site: SITE_NAME, summary: DESCRIPTION, base: site, maxBytes: 256 * 1024,
             sections: [{ title: 'Pages', pages: pages.map((p) => ({ url: p.path, title: p.title, text: p.text })) }, { title: 'Games', pages: list }],

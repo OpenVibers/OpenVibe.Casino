@@ -21,7 +21,7 @@ const metaOf = (html, name) => decode((html.match(new RegExp(`<meta (?:name|prop
 const config = { baseUrl: 'https://openvibe.casino' };
 const page = (o) => String(renderPage({ config, index: true, viewer: { kind: 'anonymous' }, path: '/', body: '<p>x</p>', ...o }));
 const HOME_TITLE = 'OpenVibe.Casino: Free Casino Games, Rules, Odds & Simulator';
-const HOME_DESCRIPTION = 'Learn casino games, play with chips worth nothing, see exactly what each bet costs: exact house edges, a million hands simulated in your browser.';
+const HOME_DESCRIPTION = 'Learn casino games with chips worth nothing; see what each bet costs: house edges exact, published or simulated and labelled. A million hands in your browser.';
 
 function get(server, path) {
     return new Promise((resolve, reject) => {
@@ -49,6 +49,8 @@ function get(server, path) {
         assert.strictEqual(metaOf(html, 'twitter:title'), titleOf(html));
         const desc = metaOf(html, 'description');
         assert.ok(desc.startsWith('Free casino games with play chips worth nothing'), desc);
+        assert.ok(!desc.includes('exact house edges for every game'), 'fallback description does not promise exact edges for every game');
+        assert.ok(desc.includes('exact, published or simulated and labelled'), 'fallback description separates the reference kinds');
         assert.ok(desc.length <= 160, `fallback description too long (${desc.length})`);
     });
 
@@ -79,6 +81,16 @@ function get(server, path) {
             assert.strictEqual(metaOf(r.text, 'twitter:description'), HOME_DESCRIPTION);
             assert.ok(HOME_DESCRIPTION.length <= 160, `home description exceeds the cap (${HOME_DESCRIPTION.length})`);
         } finally { await t.close(); }
+    });
+
+    await check('discovery and /llms.txt carry the same home summary, promising no blanket exactness', async () => {
+        const { DESCRIPTION } = require('../server/http/discovery');
+        assert.strictEqual(DESCRIPTION, HOME_DESCRIPTION);
+        assert.ok(DESCRIPTION.length <= 160, `discovery summary too long (${DESCRIPTION.length})`);
+        assert.ok(!DESCRIPTION.includes('exact house edges'), 'summary does not promise exact house edges across the board');
+        const descriptor = require('../server/agent-descriptor');
+        assert.ok(!descriptor.purpose.includes('exact house edges'), 'agent purpose does not promise exact house edges across the board');
+        assert.ok(descriptor.purpose.includes('published or simulated and labelled'), 'agent purpose separates the reference kinds');
     });
 
     await check('llms-full home title matches the served home title', async () => {
