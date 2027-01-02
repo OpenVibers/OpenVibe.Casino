@@ -72,5 +72,5 @@ AGPL-3.0-only.
 <!-- versions:start -->
 - openvibe-contracts: v0.528.0
 - openvibe-sdk: v0.274.0
-- openvibe-shared: v4.605.0
+- openvibe-shared: v4.608.0
 <!-- versions:end -->
